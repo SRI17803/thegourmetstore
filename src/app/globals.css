@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-maroon: #6E1B22;
+  --color-maroon-dark: #521218;
+  --color-maroon-light: #8A2830;
+  --color-brass: #9C6B19;
+  --color-champagne: #D9A84E;
+  --color-espresso: #231416;
+  --color-walnut: #574845;
+  --color-ivory: #FDF9F2;
+  --color-sandstone: #E7DDD0;
+  --color-cardamom: #1E6B42;
+
+  --font-serif: var(--font-playfair), var(--font-devanagari), Georgia, serif;
+  --font-sans: var(--font-jakarta), var(--font-devanagari), system-ui, sans-serif;
+
+  --shadow-heritage: 0 8px 30px -10px rgba(35, 20, 22, 0.08);
+  --shadow-cardHover: 0 14px 36px -12px rgba(110, 27, 34, 0.14);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Tabular numerals for crisp ₹ pricing and gram weight alignment */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural Jharokha lattice backdrop for Hero section */
+.jharokha-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='96' viewBox='0 0 72 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M36 6 C22 14 14 26 14 42 L14 88 L58 88 L58 42 C58 26 50 14 36 6 Z' fill='none' stroke='%239C6B19' stroke-opacity='0.08' stroke-width='1.2'/%3E%3Ccircle cx='36' cy='26' r='2.2' fill='%236E1B22' fill-opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 72px 96px;
+}
+
+/* Subtle regal lattice on deep maroon bulk section */
+.maroon-lattice {
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z' fill='none' stroke='%23D9A84E' stroke-opacity='0.07' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='3' fill='none' stroke='%23D9A84E' stroke-opacity='0.09' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* Custom gold range slider for Bulk Estimator */
+input[type="range"].gold-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(253, 249, 242, 0.22);
+  outline: none;
+}
+
+input[type="range"].gold-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #D9A84E;
+  border: 3px solid #FDF9F2;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].gold-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].gold-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #D9A84E;
+  border: 3px solid #FDF9F2;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Hide scrollbar on horizontal filter pills while preserving scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
