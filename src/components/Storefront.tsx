@@ -366,7 +366,7 @@ export function Storefront() {
               </div>
             </a>
 
-            <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] xl:text-sm font-medium text-espresso whitespace-nowrap" aria-label="Primary Navigation">
+            <nav className="hidden lg:flex items-center gap-4 xl:gap-5 2xl:gap-7 text-[13px] font-medium text-espresso whitespace-nowrap" aria-label="Primary Navigation">
               <a href="#catalog" className="hover:text-maroon transition-colors py-1">
                 {dict.nav_shop}
               </a>
@@ -388,7 +388,7 @@ export function Storefront() {
               </a>
             </nav>
 
-            <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
               <a
                 href={`tel:+${STORE_INFO.phoneRaw}`}
                 className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-sandstone/80 bg-white/80 backdrop-blur-md hover:border-maroon text-[11px] sm:text-xs font-semibold text-espresso transition-all shadow-sm tabular-nums"
@@ -1308,7 +1308,7 @@ export function Storefront() {
       </main>
 
       {/* ==================== 8. CLEAN HERITAGE FOOTER ==================== */}
-      <footer className="bg-espresso text-ivory/90 pb-20 lg:pb-0">
+      <footer className="bg-espresso text-ivory/90 pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pb-0">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-ivory/12">
             <div className="md:col-span-5 space-y-4">
@@ -1917,9 +1917,9 @@ export function Storefront() {
       {/* ==================== IPHONE-STYLE FLOATING GLASSMORPHIC BOTTOM DOCK ==================== */}
       <nav
         aria-label="Mobile Quick Navigation Dock"
-        className="lg:hidden fixed bottom-3 inset-x-3 mx-auto max-w-md z-40 rounded-2xl bg-[#1A0B0D]/80 backdrop-blur-2xl border border-white/15 shadow-[0_12px_36px_rgba(0,0,0,0.4)]"
+        className="lg:hidden fixed bottom-[max(0.5rem,env(safe-area-inset-bottom))] inset-x-3 mx-auto max-w-md z-40 rounded-2xl bg-[#1A0B0D]/88 backdrop-blur-2xl border border-champagne/25 shadow-[0_12px_36px_rgba(0,0,0,0.5)]"
       >
-        <div className="grid grid-cols-5 h-14">
+        <div className="grid grid-cols-5 h-[52px]">
           <a
             href="#"
             className="flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-semibold text-ivory/85 hover:text-champagne"
