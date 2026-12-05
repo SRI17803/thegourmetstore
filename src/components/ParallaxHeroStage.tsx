@@ -2,13 +2,19 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
-import { ArrowRight, Gift, Sparkles } from "lucide-react";
-import type { Lang } from "@/data/storeData";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
+import { ArrowRight, Phone } from "lucide-react";
+import { STORE_INFO, type Lang } from "@/data/storeData";
 
 interface ParallaxHeroStageProps {
   lang: Lang;
-  pillText: string;
   title1: string;
   title2: string;
   ctaPrimary: string;
@@ -19,8 +25,6 @@ interface ParallaxHeroStageProps {
   metric3Val: string;
   metric3Label: string;
   onSelectTreats: () => void;
-  onSelectBulk: () => void;
-  onSelectStore: () => void;
   onSelectUnder500: () => void;
   onSelectUnder1000: () => void;
   onSelectFamilyPacks: () => void;
@@ -28,7 +32,6 @@ interface ParallaxHeroStageProps {
 
 export function ParallaxHeroStage({
   lang,
-  pillText,
   title1,
   title2,
   ctaPrimary,
@@ -39,40 +42,40 @@ export function ParallaxHeroStage({
   metric3Val,
   metric3Label,
   onSelectTreats,
-  onSelectBulk,
-  onSelectStore,
   onSelectUnder500,
   onSelectUnder1000,
   onSelectFamilyPacks,
 }: ParallaxHeroStageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const smoothX = useSpring(mouseX, { stiffness: 130, damping: 24, mass: 0.6 });
-  const smoothY = useSpring(mouseY, { stiffness: 130, damping: 24, mass: 0.6 });
+  const smoothX = useSpring(mouseX, { stiffness: 105, damping: 26, mass: 0.7 });
+  const smoothY = useSpring(mouseY, { stiffness: 105, damping: 26, mass: 0.7 });
 
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-5, 5]);
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [4, -4]);
+  // Scroll-responsive subtle parallax
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"],
+  });
+  const scrollArchY = useTransform(scrollYProgress, [0, 1], [0, 28]);
+  const scrollTypeY = useTransform(scrollYProgress, [0, 1], [0, 42]);
 
-  const bgX = useTransform(smoothX, [-0.5, 0.5], [14, -14]);
-  const bgY = useTransform(smoothY, [-0.5, 0.5], [10, -10]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-4, 4]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [3, -3]);
 
-  const typeX = useTransform(smoothX, [-0.5, 0.5], [26, -26]);
-  const typeY = useTransform(smoothY, [-0.5, 0.5], [14, -14]);
+  const archX = useTransform(smoothX, [-0.5, 0.5], [14, -14]);
+  const typeX = useTransform(smoothX, [-0.5, 0.5], [22, -22]);
+  const typeY = useTransform(smoothY, [-0.5, 0.5], [10, -10]);
 
-  const subjectX = useTransform(smoothX, [-0.5, 0.5], [-12, 12]);
-  const subjectY = useTransform(smoothY, [-0.5, 0.5], [-8, 8]);
-
-  const accentMidX = useTransform(smoothX, [-0.5, 0.5], [-22, 22]);
-  const accentMidY = useTransform(smoothY, [-0.5, 0.5], [-16, 16]);
-
-  const accentNearX = useTransform(smoothX, [-0.5, 0.5], [-34, 34]);
-  const accentNearY = useTransform(smoothY, [-0.5, 0.5], [-24, 24]);
+  const subjectX = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
+  const subjectY = useTransform(smoothY, [-0.5, 0.5], [-6, 6]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    if (prefersReducedMotion) return;
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
@@ -93,307 +96,278 @@ export function ParallaxHeroStage({
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full overflow-hidden border-b border-champagne/30 select-none"
-      style={{
-        perspective: "1350px",
-        background:
-          "radial-gradient(ellipse 90% 65% at 50% 34%, #5A151C 0%, #2D0C10 48%, #140809 100%)",
-      }}
+      className="relative w-full overflow-hidden bg-[#110709] text-ivory border-b border-champagne/20 select-none"
+      style={{ perspective: "1400px" }}
     >
-      {/* LAYER 0: Masked Heritage Lattice + Warm Champagne Studio Key Light */}
-      <motion.div
-        style={{ x: bgX, y: bgY }}
-        animate={{ scale: isHovered ? 1.04 : 1 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
+      {/* Atmospheric Depth: Obsidian + Deep Raspberry + Royal Emerald & Volumetric Golden Key Light */}
+      <div
+        aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
-      >
-        <div
-          className="w-full h-full maroon-lattice opacity-90"
-          style={{
-            maskImage: "radial-gradient(ellipse 80% 68% at 50% 38%, black 30%, transparent 82%)",
-            WebkitMaskImage: "radial-gradient(ellipse 80% 68% at 50% 38%, black 30%, transparent 82%)",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(circle_at_50%_36%,rgba(217,168,78,0.28)_0%,rgba(217,168,78,0.06)_38%,transparent_72%)]"
-        />
-      </motion.div>
+        style={{
+          background:
+            "radial-gradient(ellipse 68% 58% at 66% 38%, rgba(216,174,94,0.19) 0%, rgba(107,24,41,0.34) 36%, rgba(19,80,54,0.16) 64%, rgba(17,7,9,0.96) 100%)",
+        }}
+      />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-10 sm:pb-14">
-        {/* Top Trust Bar */}
-        <div className="relative z-30 flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-champagne/35">
-            <span className="w-2 h-2 rounded-full bg-cardamom animate-pulse" />
-            <span className="text-[10px] sm:text-xs font-semibold tracking-wide text-champagne uppercase">
-              {pillText}
-            </span>
+      {/* Subtle Warm Brass Lantern Ambient Blooms (Desktop outer wings, calm atmospheric light) */}
+      <motion.div
+        aria-hidden="true"
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : { opacity: [0.45, 0.72, 0.45], scale: [1, 1.05, 1] }
+        }
+        transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }}
+        className="hidden lg:block absolute top-14 left-[6%] w-48 h-48 rounded-full bg-radial from-champagne/14 via-champagne/4 to-transparent blur-2xl pointer-events-none"
+      />
+      <motion.div
+        aria-hidden="true"
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : { opacity: [0.55, 0.85, 0.55], scale: [1, 1.06, 1] }
+        }
+        transition={{ repeat: Infinity, duration: 9, ease: "easeInOut", delay: 1.5 }}
+        className="hidden lg:block absolute top-10 right-[6%] w-56 h-56 rounded-full bg-radial from-champagne/18 via-maroon/10 to-transparent blur-2xl pointer-events-none"
+      />
+
+      <div className="relative max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-7 lg:pt-9 pb-7 sm:pb-12">
+        {/* Editorial Kicker + Direct Phone Line */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 sm:pb-4 border-b border-ivory/10 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-champagne/90 font-medium">
+          <span className="truncate">Opp. Alkapuri Hotel, Suryabagh · Visakhapatnam</span>
+          <a
+            href={`tel:+${STORE_INFO.phoneRaw}`}
+            className="inline-flex items-center gap-1.5 text-ivory hover:text-champagne transition-colors tabular-nums font-semibold shrink-0"
+          >
+            <Phone className="w-3 h-3 text-champagne" />
+            <span>{STORE_INFO.phoneDisplay}</span>
+          </a>
+        </div>
+
+        {/* Blended Royal Atelier Composition */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end pt-4 sm:pt-7">
+          {/* Upper Hero Image Stage: Palace Archway + Embossed Watermark + Preserved Family Portrait */}
+          <motion.div
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { rotateX, rotateY, transformStyle: "preserve-3d" }
+            }
+            className="lg:col-span-7 lg:order-2 relative flex items-end justify-center min-h-[170px] min-[375px]:min-h-[205px] sm:min-h-[350px] lg:min-h-[420px]"
+          >
+            {/* Layer 0.5: Fine-line Royal Jharokha Palace Archway receding in background */}
+            <motion.div
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { x: archX, y: scrollArchY, transformStyle: "preserve-3d" }
+              }
+              aria-hidden="true"
+              className="absolute inset-0 flex items-center justify-center pointer-events-none"
+            >
+              <svg
+                viewBox="0 0 480 380"
+                className="w-full max-w-[340px] sm:max-w-[490px] lg:max-w-[540px] h-auto opacity-30"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient id="archGold" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#F5E1B0" stopOpacity="0.85" />
+                    <stop offset="65%" stopColor="#D8AE5E" stopOpacity="0.35" />
+                    <stop offset="100%" stopColor="#D8AE5E" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                {/* Outer Cusped Palace Arch */}
+                <path
+                  d="M240 16 C210 46 155 60 132 108 C116 140 118 190 118 360 M240 16 C270 46 325 60 348 108 C364 140 362 190 362 360"
+                  stroke="url(#archGold)"
+                  strokeWidth="1.4"
+                />
+                {/* Inner Delicate Arch */}
+                <path
+                  d="M240 34 C216 58 168 72 148 114 C134 144 136 192 136 356 M240 34 C264 58 312 72 332 114 C346 144 344 192 344 356"
+                  stroke="url(#archGold)"
+                  strokeWidth="0.9"
+                  strokeDasharray="3 5"
+                />
+                {/* Crown Finial */}
+                <circle cx="240" cy="14" r="3" fill="#D8AE5E" fillOpacity="0.7" />
+              </svg>
+            </motion.div>
+
+            {/* Layer 1: Dimensional Champagne-Gold Foil "GOURMET" Typography */}
+            <motion.div
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { x: typeX, y: typeY, translateY: scrollTypeY, transformStyle: "preserve-3d" }
+              }
+              animate={prefersReducedMotion ? undefined : { z: isHovered ? -18 : 0 }}
+              transition={{ duration: 0.45, ease: "easeOut" }}
+              aria-hidden="true"
+              className="absolute inset-x-0 top-[6%] sm:top-[10%] flex flex-col items-center justify-center pointer-events-none"
+            >
+              <span
+                className="font-serif font-bold tracking-[0.06em] leading-none gold-foil-text opacity-30 whitespace-nowrap drop-shadow-[0_10px_28px_rgba(0,0,0,0.7)]"
+                style={{ fontSize: "clamp(2.85rem, 13.5vw, 9.6rem)" }}
+              >
+                GOURMET
+              </span>
+            </motion.div>
+
+            {/* Layer 2: Preserved Family Portrait (Original Proportions + Atmospheric Edge Melt) */}
+            <motion.div
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { x: subjectX, y: subjectY, transformStyle: "preserve-3d" }
+              }
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : {
+                      z: isHovered ? 26 : 0,
+                      scale: isHovered ? 1.02 : 1,
+                    }
+              }
+              transition={{ duration: 0.45, ease: "easeOut" }}
+              className="relative z-20 w-full max-w-[275px] min-[375px]:max-w-[315px] sm:max-w-[500px] lg:max-w-[590px] mx-auto pt-4 sm:pt-10"
+            >
+              <motion.div
+                animate={
+                  prefersReducedMotion
+                    ? undefined
+                    : {
+                        x: [0, 5, 0, -5, 0],
+                        y: [0, -4, 0, 3, 0],
+                      }
+                }
+                transition={{
+                  repeat: Infinity,
+                  duration: 8,
+                  ease: "easeInOut",
+                }}
+              >
+                <Image
+                  src="/gourmet-family-heritage.png"
+                  alt="The Gourmet Store Family — Suryabagh, Visakhapatnam"
+                  width={1536}
+                  height={991}
+                  priority
+                  className="w-full h-auto object-contain drop-shadow-[0_24px_42px_rgba(0,0,0,0.7)]"
+                  style={{
+                    maskImage: "radial-gradient(ellipse 96% 96% at 50% 48%, black 78%, transparent 100%)",
+                    WebkitMaskImage: "radial-gradient(ellipse 96% 96% at 50% 48%, black 78%, transparent 100%)",
+                  }}
+                />
+              </motion.div>
+            </motion.div>
+          </motion.div>
+
+          {/* Left-Anchored Luxury Editorial Copy & CTAs (Zero blocking delay) */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="lg:col-span-5 lg:order-1 space-y-3.5 sm:space-y-5 pb-1"
+          >
+            <h1
+              className="font-serif font-semibold text-ivory leading-[1.06] tracking-tight"
+              style={{ fontSize: "clamp(1.85rem, 5.4vw, 3.35rem)" }}
+            >
+              {title1}{" "}
+              <span className="italic font-medium gold-foil-text">{title2}</span>
+            </h1>
+
+            <p className="text-xs min-[375px]:text-[13px] sm:text-[15px] text-ivory/78 leading-relaxed max-w-lg">
+              {lang === "en" ? (
+                <>
+                  Renovated flagship in Suryabagh, Vizag—curating unpolished{" "}
+                  <strong className="text-ivory font-semibold">Kashmiri Mamra Badam</strong>, selenium-rich{" "}
+                  <strong className="text-ivory font-semibold">Brazil Nuts</strong>,{" "}
+                  <strong className="text-ivory font-semibold">Dubai Kunafa</strong>, signature{" "}
+                  <strong className="text-ivory font-semibold">Almond Brittle</strong>, and corporate hampers trusted by{" "}
+                  <strong className="text-ivory font-semibold">GAIL India</strong>.
+                </>
+              ) : (
+                <>
+                  सूर्याबाग, विशाखापत्तनम में हमारा नया रेनोवेटेड स्टोर—जहां{" "}
+                  <strong className="text-ivory font-semibold">कश्मीरी मामरा बादाम</strong>,{" "}
+                  <strong className="text-ivory font-semibold">ब्राज़ील नट्स</strong>,{" "}
+                  <strong className="text-ivory font-semibold">दुबई कुनाफ़ा</strong>,{" "}
+                  <strong className="text-ivory font-semibold">आलमंड ब्रिटल</strong> और{" "}
+                  <strong className="text-ivory font-semibold">GAIL India</strong> के लिए कॉर्पोरेट गिफ्ट हैम्पर्स
+                  उपलब्ध हैं।
+                </>
+              )}
+            </p>
+
+            {/* Primary Gold & Glassmorphic Secondary CTAs */}
+            <div className="flex flex-col min-[380px]:flex-row items-stretch min-[380px]:items-center gap-2.5 sm:gap-3 pt-1">
+              <a
+                href="#catalog"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-champagne hover:bg-[#E4BD70] text-espresso font-semibold text-xs sm:text-sm transition-colors shadow-[0_8px_24px_-6px_rgba(216,174,94,0.45)]"
+              >
+                <span>{ctaPrimary}</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href="#wedding-bulk"
+                className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-ivory/8 backdrop-blur-md border border-champagne/30 hover:border-champagne text-ivory font-medium text-xs sm:text-sm transition-colors"
+              >
+                {ctaSecondary}
+              </a>
+            </div>
+
+            {/* Editorial Quick Jump Links */}
+            <div className="pt-1 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[11px] sm:text-xs text-ivory/70">
+              <span className="uppercase tracking-[0.16em] text-[10px] text-champagne font-semibold">Explore:</span>
+              <button
+                type="button"
+                onClick={onSelectUnder500}
+                className="hover:text-champagne underline underline-offset-4 decoration-ivory/20 cursor-pointer transition-colors"
+              >
+                Under ₹500
+              </button>
+              <button
+                type="button"
+                onClick={onSelectUnder1000}
+                className="hover:text-champagne underline underline-offset-4 decoration-ivory/20 cursor-pointer transition-colors"
+              >
+                Under ₹1,000
+              </button>
+              <button
+                type="button"
+                onClick={onSelectFamilyPacks}
+                className="hover:text-champagne underline underline-offset-4 decoration-ivory/20 cursor-pointer transition-colors"
+              >
+                1kg Savers (-12%)
+              </button>
+              <button
+                type="button"
+                onClick={onSelectTreats}
+                className="hover:text-champagne underline underline-offset-4 decoration-ivory/20 cursor-pointer transition-colors"
+              >
+                Kunafa &amp; Brittle
+              </button>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Hairline Editorial Ledger Strip */}
+        <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-ivory/12 grid grid-cols-3 gap-3 sm:gap-8">
+          <div>
+            <p className="font-serif text-lg sm:text-2xl font-bold text-champagne tabular-nums">400+</p>
+            <p className="text-[10px] sm:text-xs text-ivory/70 mt-0.5 leading-tight">{metric1Label}</p>
           </div>
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ivory/8 backdrop-blur-sm border border-champagne/25 text-[11px] font-medium text-ivory/85">
-            <Sparkles className="w-3 h-3 text-champagne" />
-            <span>{isHovered ? "3D Layered Depth Active" : "Move cursor to explore 3D depth"}</span>
-          </span>
-        </div>
-
-        {/* Mobile-Only Quick Tag Chips above Portrait (clean, never overlapping faces) */}
-        <div className="sm:hidden relative z-30 flex items-center justify-center gap-2 mb-2">
-          <button
-            type="button"
-            onClick={onSelectBulk}
-            className="px-2.5 py-1 rounded-full bg-cardamom text-white text-[10px] font-bold tracking-wider uppercase shadow-md border border-white/20"
-          >
-            400+ GAIL Boxes
-          </button>
-          <button
-            type="button"
-            onClick={onSelectTreats}
-            className="px-2.5 py-1 rounded-full bg-champagne text-espresso text-[10px] font-bold tracking-wider uppercase shadow-md"
-          >
-            Dubai Kunafa · Brittle
-          </button>
-        </div>
-
-        {/* UNIFIED BORDERLESS 3D PARALLAX STAGE */}
-        <motion.div
-          style={{
-            rotateX,
-            rotateY,
-            transformStyle: "preserve-3d",
-          }}
-          className="relative flex flex-col items-center justify-end min-h-[215px] sm:min-h-[360px] lg:min-h-[430px]"
-        >
-          {/* LAYER 1: Giant Editorial Display Typography ("GOURMET") behind the family */}
-          <motion.div
-            style={{ x: typeX, y: typeY, transformStyle: "preserve-3d" }}
-            animate={{
-              z: isHovered ? -22 : 0,
-              scale: isHovered ? 0.98 : 1,
-            }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            aria-hidden="true"
-            className="absolute inset-x-0 top-[4%] sm:top-[2%] flex flex-col items-center justify-center pointer-events-none"
-          >
-            <span
-              className="font-serif font-bold tracking-[0.04em] leading-none text-ivory/90 drop-shadow-[0_14px_40px_rgba(0,0,0,0.65)] whitespace-nowrap"
-              style={{
-                fontSize: "clamp(3.3rem, 15vw, 11.4rem)",
-                maskImage: "linear-gradient(to bottom, black 55%, rgba(0,0,0,0.35) 100%)",
-                WebkitMaskImage: "linear-gradient(to bottom, black 55%, rgba(0,0,0,0.35) 100%)",
-              }}
-            >
-              GOURMET
-            </span>
-            <span className="text-[8px] sm:text-xs font-bold tracking-[0.42em] uppercase text-champagne/85 mt-1">
-              THE GOURMET STORE · SURYABAGH, VIZAG
-            </span>
-          </motion.div>
-
-          {/* LAYER 2: Transparent Family Portrait with bottom CSS mask melting into the stage */}
-          <motion.div
-            style={{ x: subjectX, y: subjectY, transformStyle: "preserve-3d" }}
-            animate={{
-              z: isHovered ? 36 : 0,
-              scale: isHovered ? 1.03 : 1,
-            }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="relative z-20 w-full max-w-[360px] sm:max-w-[540px] lg:max-w-[660px] mx-auto pt-8 sm:pt-14"
-          >
-            <Image
-              src="/gourmet-family-heritage.png"
-              alt="The Gourmet Store Family — Suryabagh, Visakhapatnam"
-              width={1536}
-              height={991}
-              priority
-              className="w-full h-auto object-contain drop-shadow-[0_24px_44px_rgba(0,0,0,0.7)]"
-              style={{
-                maskImage: "radial-gradient(ellipse 94% 94% at 50% 46%, black 74%, transparent 100%)",
-                WebkitMaskImage: "radial-gradient(ellipse 94% 94% at 50% 46%, black 74%, transparent 100%)",
-              }}
-            />
-          </motion.div>
-
-          {/* LAYER 3A: Floating Gourmet Dry Fruit Accents (Desktop/Tablet) */}
-          <motion.div
-            style={{ x: accentMidX, y: accentMidY, transformStyle: "preserve-3d" }}
-            animate={{
-              z: isHovered ? 60 : 0,
-              scale: isHovered ? 1.05 : 1,
-            }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="hidden sm:block absolute inset-0 pointer-events-none z-30"
-          >
-            <svg
-              viewBox="0 0 64 40"
-              className="w-14 h-9 absolute top-[20%] left-[7%] -rotate-18 drop-shadow-xl"
-              aria-hidden="true"
-            >
-              <path
-                d="M6 20 C16 4 46 3 58 20 C46 36 16 36 6 20Z"
-                fill="#C88142"
-                stroke="#F1D48F"
-                strokeWidth="1.2"
-              />
-              <path d="M14 19 Q32 13 50 19 M18 25 Q32 22 46 25" stroke="#5E2D0D" strokeWidth="1.3" fill="none" />
-            </svg>
-
-            <svg
-              viewBox="0 0 64 48"
-              className="w-14 h-11 absolute top-[16%] right-[9%] rotate-12 drop-shadow-xl"
-              aria-hidden="true"
-            >
-              <g stroke="#E12D39" strokeWidth="2.5" strokeLinecap="round" fill="none">
-                <path d="M8 28 C20 12 36 24 54 10" />
-                <path d="M12 36 C28 20 42 32 56 20" />
-                <path d="M18 14 C30 26 40 34 50 40" />
-              </g>
-            </svg>
-
-            <svg
-              viewBox="0 0 56 44"
-              className="w-12 h-10 absolute bottom-[20%] left-[4%] -rotate-12 drop-shadow-xl"
-              aria-hidden="true"
-            >
-              <ellipse cx="28" cy="22" rx="22" ry="15" fill="#B87E4E" stroke="#F1D48F" strokeWidth="1.2" />
-              <ellipse cx="28" cy="22" rx="7" ry="5" fill="#6E4223" opacity="0.7" />
-            </svg>
-
-            <svg
-              viewBox="0 0 56 40"
-              className="w-12 h-9 absolute bottom-[22%] right-[6%] rotate-15 drop-shadow-xl"
-              aria-hidden="true"
-            >
-              <ellipse cx="28" cy="20" rx="21" ry="13" fill="#F6ECD9" stroke="#C7B393" strokeWidth="1.2" />
-              <ellipse cx="31" cy="20" rx="13" ry="8" fill="#5D8936" />
-            </svg>
-          </motion.div>
-
-          {/* LAYER 3B: Interactive Tilted Sticker Tags (Desktop/Tablet) */}
-          <motion.div
-            style={{ x: accentNearX, y: accentNearY, transformStyle: "preserve-3d" }}
-            animate={{
-              z: isHovered ? 88 : 0,
-              scale: isHovered ? 1.06 : 1,
-            }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="hidden sm:block absolute inset-0 pointer-events-none z-30"
-          >
-            <button
-              type="button"
-              onClick={onSelectBulk}
-              className="pointer-events-auto absolute top-[28%] left-[12%] -rotate-6 px-3 py-1 rounded-md bg-cardamom text-white text-xs font-bold tracking-wider uppercase shadow-2xl border border-white/25 hover:scale-105 transition-transform cursor-pointer"
-            >
-              400+ GAIL Boxes
-            </button>
-
-            <button
-              type="button"
-              onClick={onSelectTreats}
-              className="pointer-events-auto absolute top-[24%] right-[11%] rotate-6 px-3 py-1 rounded-md bg-champagne text-espresso text-xs font-bold tracking-wider uppercase shadow-2xl border border-white/40 hover:scale-105 transition-transform cursor-pointer"
-            >
-              Dubai Kunafa · Brittle
-            </button>
-
-            <button
-              type="button"
-              onClick={onSelectStore}
-              className="pointer-events-auto absolute bottom-[18%] right-[12%] -rotate-3 px-3 py-1 rounded-md bg-ivory text-maroon text-[11px] font-bold tracking-wider uppercase shadow-2xl border border-brass/40 hover:scale-105 transition-transform cursor-pointer"
-            >
-              Opp. Alkapuri Hotel
-            </button>
-          </motion.div>
-        </motion.div>
-
-        {/* BLENDED LUXURY LOWER HERO: High-Contrast Ivory & Champagne on Velvet Espresso */}
-        <div className="relative z-30 pt-4 sm:pt-5 border-t border-champagne/20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
-            <div className="lg:col-span-7 space-y-3.5 sm:space-y-4">
-              <h1 className="font-serif text-2xl sm:text-4xl lg:text-[44px] font-bold text-ivory leading-[1.14] tracking-tight">
-                {title1} <span className="text-champagne italic font-semibold">{title2}</span>
-              </h1>
-
-              <p className="text-xs sm:text-base text-ivory/80 leading-relaxed max-w-2xl">
-                {lang === "en" ? (
-                  <>
-                    Visit our newly renovated{" "}
-                    <strong className="text-ivory font-semibold">Suryabagh, Visakhapatnam</strong> store opposite
-                    Alkapuri Hotel—featuring selenium-rich{" "}
-                    <strong className="text-champagne font-semibold">Brazil Nuts</strong>,{" "}
-                    <strong className="text-champagne font-semibold">Kashmiri Mamra Badam</strong>, viral{" "}
-                    <strong className="text-champagne font-semibold">Dubai Kunafa</strong>, signature{" "}
-                    <strong className="text-champagne font-semibold">Almond Brittle</strong>, and corporate hampers
-                    trusted by <strong className="text-ivory font-semibold">GAIL India</strong>.
-                  </>
-                ) : (
-                  <>
-                    सूर्याबाग, विशाखापत्तनम में अलकापुरी होटल के सामने स्थित हमारे नए रेनोवेटेड स्टोर पर पधारें—जहां{" "}
-                    <strong className="text-champagne font-semibold">ब्राज़ील नट्स</strong>,{" "}
-                    <strong className="text-champagne font-semibold">कश्मीरी मामरा बादाम</strong>,{" "}
-                    <strong className="text-champagne font-semibold">दुबई कुनाफ़ा</strong>,{" "}
-                    <strong className="text-champagne font-semibold">आलमंड ब्रिटल</strong> और{" "}
-                    <strong className="text-ivory font-semibold">GAIL India</strong> द्वारा भरोसेमंद कॉर्पोरेट गिफ्ट
-                    हैम्पर्स उपलब्ध हैं।
-                  </>
-                )}
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
-                <a
-                  href="#catalog"
-                  className="min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-champagne hover:bg-[#E6B860] text-espresso font-bold text-sm sm:text-base shadow-lg transition-all"
-                >
-                  <span>{ctaPrimary}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-                <a
-                  href="#wedding-bulk"
-                  className="min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-ivory/10 hover:bg-ivory/18 backdrop-blur-sm border border-champagne/45 text-ivory font-semibold text-sm sm:text-base transition-all"
-                >
-                  <Gift className="w-4 h-4 text-champagne" />
-                  <span>{ctaSecondary}</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Right-aligned Metrics + Quick Budget Pills */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="grid grid-cols-3 gap-3 sm:gap-5 pt-4 lg:pt-0 border-t lg:border-t-0 border-champagne/20">
-                <div>
-                  <p className="font-serif text-lg sm:text-2xl font-bold text-champagne tabular-nums">400+</p>
-                  <p className="text-[11px] sm:text-[13px] font-medium text-ivory/75 mt-0.5">{metric1Label}</p>
-                </div>
-                <div className="border-l border-champagne/20 pl-3 sm:pl-5">
-                  <p className="font-serif text-lg sm:text-2xl font-bold text-champagne">{metric2Val}</p>
-                  <p className="text-[11px] sm:text-[13px] font-medium text-ivory/75 mt-0.5">{metric2Label}</p>
-                </div>
-                <div className="border-l border-champagne/20 pl-3 sm:pl-5">
-                  <p className="font-serif text-base sm:text-xl font-bold text-champagne">{metric3Val}</p>
-                  <p className="text-[11px] sm:text-[13px] font-medium text-ivory/75 mt-0.5">{metric3Label}</p>
-                </div>
-              </div>
-
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-champagne/85 mb-2">
-                  Quick Filter · Shop by Budget &amp; Treats
-                </p>
-                <div className="flex flex-wrap items-center gap-2">
-                  {[
-                    { label: "Under ₹500 →", onClick: onSelectUnder500 },
-                    { label: "Under ₹1,000 →", onClick: onSelectUnder1000 },
-                    { label: "1kg Savers (-12%) →", onClick: onSelectFamilyPacks },
-                    { label: "Dubai Kunafa & Brittle →", onClick: onSelectTreats },
-                  ].map((pill) => (
-                    <button
-                      key={pill.label}
-                      type="button"
-                      onClick={pill.onClick}
-                      className="min-h-[38px] px-3 py-1.5 rounded-full bg-ivory/10 hover:bg-champagne hover:text-espresso border border-champagne/35 text-xs font-semibold text-ivory whitespace-nowrap transition-colors cursor-pointer"
-                    >
-                      {pill.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
+          <div className="border-l border-ivory/12 pl-3 sm:pl-8">
+            <p className="font-serif text-lg sm:text-2xl font-bold text-champagne">{metric2Val}</p>
+            <p className="text-[10px] sm:text-xs text-ivory/70 mt-0.5 leading-tight">{metric2Label}</p>
+          </div>
+          <div className="border-l border-ivory/12 pl-3 sm:pl-8">
+            <p className="font-serif text-base sm:text-2xl font-bold text-champagne">{metric3Val}</p>
+            <p className="text-[10px] sm:text-xs text-ivory/70 mt-0.5 leading-tight">{metric3Label}</p>
           </div>
         </div>
       </div>

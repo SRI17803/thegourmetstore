@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-maroon: #6E1B22;
-  --color-maroon-dark: #521218;
-  --color-maroon-light: #8A2830;
+  --color-maroon: #6B1829;
+  --color-maroon-dark: #460F1B;
+  --color-maroon-light: #8A2438;
   --color-brass: #9C6B19;
-  --color-champagne: #D9A84E;
-  --color-espresso: #231416;
+  --color-champagne: #D8AE5E;
+  --color-espresso: #14090B;
   --color-walnut: #574845;
-  --color-ivory: #FDF9F2;
-  --color-sandstone: #E7DDD0;
-  --color-cardamom: #1E6B42;
+  --color-ivory: #FAF6EE;
+  --color-sandstone: #E5DACA;
+  --color-cardamom: #135036;
 
-  --font-serif: var(--font-playfair), var(--font-devanagari), Georgia, serif;
-  --font-sans: var(--font-jakarta), var(--font-devanagari), system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), var(--font-devanagari), Georgia, serif;
+  --font-sans: var(--font-manrope), var(--font-devanagari), system-ui, sans-serif;
 
-  --shadow-heritage: 0 8px 30px -10px rgba(35, 20, 22, 0.08);
-  --shadow-cardHover: 0 14px 36px -12px rgba(110, 27, 34, 0.14);
+  --shadow-heritage: 0 8px 30px -10px rgba(20, 9, 11, 0.1);
+  --shadow-cardHover: 0 18px 40px -14px rgba(107, 24, 41, 0.16);
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Tabular numerals for crisp ₹ pricing and gram weight alignment */
@@ -28,15 +34,43 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle architectural Jharokha lattice backdrop for Hero section */
-.jharokha-pattern {
-  background-image: url("data:image/svg+xml,%3Csvg width='72' height='96' viewBox='0 0 72 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M36 6 C22 14 14 26 14 42 L14 88 L58 88 L58 42 C58 26 50 14 36 6 Z' fill='none' stroke='%239C6B19' stroke-opacity='0.08' stroke-width='1.2'/%3E%3Ccircle cx='36' cy='26' r='2.2' fill='%236E1B22' fill-opacity='0.06'/%3E%3C/svg%3E");
-  background-size: 72px 96px;
+/* Metallic champagne-gold foil typography for luxury embossing */
+.gold-foil-text {
+  background: linear-gradient(180deg, #F8E7BE 0%, #D8AE5E 55%, #9B7127 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Subtle regal lattice on deep maroon bulk section */
+/* Single-line marquee ticker for top utility bar */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Subtle architectural lattice */
 .maroon-lattice {
-  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z' fill='none' stroke='%23D9A84E' stroke-opacity='0.07' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='3' fill='none' stroke='%23D9A84E' stroke-opacity='0.09' stroke-width='1'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z' fill='none' stroke='%23D8AE5E' stroke-opacity='0.07' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='3' fill='none' stroke='%23D8AE5E' stroke-opacity='0.09' stroke-width='1'/%3E%3C/svg%3E");
   background-size: 64px 64px;
 }
 
@@ -46,7 +80,7 @@ input[type="range"].gold-slider {
   appearance: none;
   height: 6px;
   border-radius: 9999px;
-  background: rgba(253, 249, 242, 0.22);
+  background: rgba(250, 246, 238, 0.22);
   outline: none;
 }
 
@@ -56,8 +90,8 @@ input[type="range"].gold-slider::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background: #D9A84E;
-  border: 3px solid #FDF9F2;
+  background: #D8AE5E;
+  border: 3px solid #FAF6EE;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   transition: transform 0.15s ease;
@@ -71,8 +105,8 @@ input[type="range"].gold-slider::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background: #D9A84E;
-  border: 3px solid #FDF9F2;
+  background: #D8AE5E;
+  border: 3px solid #FAF6EE;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
@@ -13,7 +14,6 @@ import {
   Gift,
   Globe,
   Home,
-  IndianRupee,
   MapPin,
   Menu,
   MessageCircle,
@@ -22,7 +22,6 @@ import {
   Phone,
   Plus,
   Search,
-  ShieldCheck,
   ShoppingBag,
   Sparkles,
   Star,
@@ -45,7 +44,7 @@ import {
   type CategoryKey,
   type Lang,
 } from "@/data/storeData";
-import { BrandLogoSvg, ProductArtworkSvg } from "./Artwork";
+import { BrandLogoSvg } from "./Artwork";
 import { ParallaxHeroStage } from "./ParallaxHeroStage";
 
 interface CartItem {
@@ -316,64 +315,58 @@ export function Storefront() {
 
   return (
     <>
-      {/* ==================== 1. TOP UTILITY BAR ==================== */}
-      <div className="bg-espresso text-ivory text-xs sm:text-[13px] border-b border-champagne/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-1 text-center">
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-champagne" />
-              <span>
-                {lang === "en" ? (
-                  <>
-                    {dict.util_shipping_prefix}{" "}
-                    <strong className="text-champagne tabular-nums font-semibold">₹999</strong>
-                  </>
-                ) : (
-                  <>
-                    <strong className="text-champagne tabular-nums font-semibold">₹999</strong>{" "}
-                    {dict.util_shipping_prefix}
-                  </>
-                )}
+      {/* ==================== 1. SINGLE-LINE SCROLLING UTILITY TICKER ==================== */}
+      <div className="bg-[#140809] text-ivory text-[11px] sm:text-xs border-b border-champagne/20 h-8 overflow-hidden flex items-center">
+        <div className="animate-marquee whitespace-nowrap flex items-center">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="inline-flex items-center gap-6 px-4 shrink-0">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-champagne" />
+                <span>
+                  {dict.util_shipping_prefix} <strong className="text-champagne tabular-nums">₹999</strong>
+                </span>
               </span>
-            </span>
-            <span className="hidden sm:inline text-ivory/30">•</span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-champagne" />
-              <span>{dict.util_unpolished}</span>
-            </span>
-          </div>
-          <a
-            href="#wedding-bulk"
-            className="inline-flex items-center gap-1.5 text-champagne hover:text-ivory transition-colors font-medium"
-          >
-            <MessageCircle className="w-3.5 h-3.5" />
-            <span>{dict.util_whatsapp}</span>
-          </a>
+              <span className="text-ivory/30">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-champagne" />
+                <span>{dict.util_unpolished}</span>
+              </span>
+              <span className="text-ivory/30">·</span>
+              <a
+                href={`tel:+${STORE_INFO.phoneRaw}`}
+                className="inline-flex items-center gap-1.5 text-champagne hover:text-ivory transition-colors font-semibold tabular-nums"
+              >
+                <Phone className="w-3 h-3" />
+                <span>{dict.util_whatsapp}</span>
+              </a>
+              <span className="text-ivory/30">·</span>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* ==================== 2. STICKY HEADER ==================== */}
-      <header className="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-sandstone">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 sm:h-18 py-2.5 sm:py-3 gap-2 sm:gap-3">
+      {/* ==================== 2. IPHONE-STYLE GLASSMORPHIC HEADER ==================== */}
+      <header className="sticky top-0 z-40 bg-ivory/75 backdrop-blur-2xl border-b border-white/60 shadow-[0_4px_24px_rgba(35,20,22,0.06)]">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-14 sm:h-16 py-2 gap-2">
             <a href="#" className="flex items-center gap-2 sm:gap-3 group min-w-0 flex-1 lg:flex-none" aria-label="The Gourmet Store Vizag Home">
-              <div className="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-white border border-sandstone shadow-sm flex items-center justify-center group-hover:border-brass/50 transition-colors">
-                <BrandLogoSvg className="w-6 h-6 sm:w-8 sm:h-8" variant="light" />
+              <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-white/90 border border-sandstone/80 shadow-sm flex items-center justify-center">
+                <BrandLogoSvg className="w-5 h-5 sm:w-7 sm:h-7" variant="light" />
               </div>
               <div className="leading-tight min-w-0">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-serif text-[12px] sm:text-xl font-bold tracking-tight text-maroon whitespace-nowrap">
+                  <span className="font-serif text-[12px] min-[375px]:text-[13px] sm:text-lg font-bold tracking-tight text-maroon truncate">
                     THE GOURMET STORE
                   </span>
                   <span className="hidden md:inline text-xs font-medium text-brass shrink-0">Vizag</span>
                 </div>
-                <p className="text-[8.5px] sm:text-[11px] font-semibold tracking-[0.06em] sm:tracking-[0.14em] uppercase text-walnut truncate">
+                <p className="text-[8.5px] sm:text-[10px] font-semibold tracking-[0.06em] sm:tracking-[0.14em] uppercase text-walnut truncate">
                   {dict.brand_sub}
                 </p>
               </div>
             </a>
 
-            <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-espresso" aria-label="Primary Navigation">
+            <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] xl:text-sm font-medium text-espresso whitespace-nowrap" aria-label="Primary Navigation">
               <a href="#catalog" className="hover:text-maroon transition-colors py-1">
                 {dict.nav_shop}
               </a>
@@ -395,26 +388,35 @@ export function Storefront() {
               </a>
             </nav>
 
-            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
+              <a
+                href={`tel:+${STORE_INFO.phoneRaw}`}
+                className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-sandstone/80 bg-white/80 backdrop-blur-md hover:border-maroon text-[11px] sm:text-xs font-semibold text-espresso transition-all shadow-sm tabular-nums"
+                aria-label="Call The Gourmet Store Vizag"
+              >
+                <Phone className="w-3.5 h-3.5 text-maroon shrink-0" />
+                <span className="hidden md:inline">{STORE_INFO.phoneDisplay}</span>
+              </a>
+
               <button
                 type="button"
                 onClick={toggleLanguage}
-                className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 rounded-lg border border-sandstone bg-white hover:border-brass text-[11px] sm:text-sm font-semibold text-espresso transition-all cursor-pointer shadow-sm"
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-sandstone/80 bg-white/80 backdrop-blur-md hover:border-brass text-[11px] sm:text-xs font-semibold text-espresso transition-all cursor-pointer shadow-sm"
                 aria-label="Toggle Language between English and Hindi"
               >
-                <Globe className="hidden sm:block w-4 h-4 text-brass shrink-0" />
+                <Globe className="hidden sm:block w-3.5 h-3.5 text-brass shrink-0" />
                 <span>{dict.lang_btn}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsCartOpen(true)}
-                className="relative inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-lg bg-maroon hover:bg-maroon-dark text-ivory text-xs sm:text-sm font-semibold transition-colors shadow-sm cursor-pointer"
+                className="relative inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-maroon hover:bg-maroon-dark text-ivory text-xs font-semibold transition-colors shadow-sm cursor-pointer"
                 aria-label="Open Shopping Cart"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span className="hidden sm:inline">{dict.nav_cart}</span>
-                <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-champagne text-espresso text-[11px] font-bold tabular-nums">
+                <span className="inline-flex items-center justify-center min-w-[18px] h-4.5 px-1 rounded-full bg-champagne text-espresso text-[10px] font-bold tabular-nums">
                   {cartTotals.itemCount}
                 </span>
               </button>
@@ -422,10 +424,10 @@ export function Storefront() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="lg:hidden min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg border border-sandstone bg-white text-espresso hover:border-maroon cursor-pointer"
+                className="lg:hidden min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl border border-sandstone/80 bg-white/80 backdrop-blur-md text-espresso hover:border-maroon cursor-pointer"
                 aria-label="Open Navigation Menu"
               >
-                <Menu className="w-5 h-5" />
+                <Menu className="w-4.5 h-4.5" />
               </button>
             </div>
           </div>
@@ -518,7 +520,7 @@ export function Storefront() {
                   {[
                     {
                       label: "Dry Fruits & Nuts",
-                      art: "badam" as const,
+                      img: "/products/badam.jpg",
                       badge: "",
                       action: () => {
                         setActiveCategory("dry-fruits");
@@ -528,7 +530,7 @@ export function Storefront() {
                     },
                     {
                       label: "Brazil Nuts & Wellness",
-                      art: "brazil" as const,
+                      img: "/products/brazil.jpg",
                       badge: "",
                       action: () => {
                         setActiveCategory("superfoods");
@@ -538,7 +540,7 @@ export function Storefront() {
                     },
                     {
                       label: "Dubai Kunafa",
-                      art: "kunafa" as const,
+                      img: "/products/kunafa.jpg",
                       badge: "EXOTIC",
                       action: () => {
                         setActiveCategory("treats");
@@ -548,7 +550,7 @@ export function Storefront() {
                     },
                     {
                       label: "Almond Brittle",
-                      art: "brittle" as const,
+                      img: "/products/brittle.jpg",
                       badge: "MUST TRY",
                       action: () => {
                         setActiveCategory("treats");
@@ -558,7 +560,7 @@ export function Storefront() {
                     },
                     {
                       label: "Happiness Boxes",
-                      art: "hamper" as const,
+                      img: "/products/mix.jpg",
                       badge: "",
                       action: () => {
                         setActiveCategory("hampers");
@@ -568,7 +570,7 @@ export function Storefront() {
                     },
                     {
                       label: "Corporate Bulk (400+)",
-                      art: "kaju" as const,
+                      img: "/products/kaju.jpg",
                       badge: "GAIL",
                       action: () => {},
                       href: "#wedding-bulk",
@@ -589,10 +591,16 @@ export function Storefront() {
                             {tile.badge}
                           </span>
                         )}
-                        <ProductArtworkSvg artId={tile.art} />
+                        <Image
+                          src={tile.img}
+                          alt={tile.label}
+                          fill
+                          sizes="120px"
+                          className="object-cover"
+                        />
                         <span
                           aria-hidden="true"
-                          className="absolute bottom-2 right-2 w-6 h-6 rounded-full bg-white/95 shadow-sm flex items-center justify-center text-espresso"
+                          className="absolute bottom-2 right-2 w-6 h-6 rounded-full bg-white/95 shadow-sm flex items-center justify-center text-espresso z-10"
                         >
                           <ChevronRight className="w-3.5 h-3.5" />
                         </span>
@@ -619,7 +627,7 @@ export function Storefront() {
                       tagClass: "bg-maroon text-ivory",
                       title: "GAIL India · 400+ Boxes",
                       sub: "Corporate bulk hampers delivered",
-                      art: "hamper" as const,
+                      img: "/products/mix.jpg",
                       href: "#wedding-bulk",
                     },
                     {
@@ -627,7 +635,7 @@ export function Storefront() {
                       tagClass: "bg-cardamom text-white",
                       title: "Dubai Kunafa Bar",
                       sub: "Crispy kataifi & pistachio cream",
-                      art: "kunafa" as const,
+                      img: "/products/kunafa.jpg",
                       href: "#catalog",
                     },
                     {
@@ -635,7 +643,7 @@ export function Storefront() {
                       tagClass: "bg-brass text-white",
                       title: "Renovated Suryabagh Store",
                       sub: "Upgraded airtight fresh packs",
-                      art: "brazil" as const,
+                      img: "/products/brazil.jpg",
                       href: "#store-visit",
                     },
                   ].map((card) => (
@@ -645,9 +653,13 @@ export function Storefront() {
                       onClick={() => setMobileMenuOpen(false)}
                       className="relative shrink-0 w-64 aspect-square rounded-2xl overflow-hidden border border-sandstone shadow-sm flex flex-col justify-between"
                     >
-                      <div className="absolute inset-0">
-                        <ProductArtworkSvg artId={card.art} />
-                      </div>
+                      <Image
+                        src={card.img}
+                        alt={card.title}
+                        fill
+                        sizes="256px"
+                        className="object-cover"
+                      />
                       <div className="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/30 to-transparent" />
                       <div className="relative z-10 p-3.5">
                         <span
@@ -749,7 +761,6 @@ export function Storefront() {
         {/* ==================== 3. UNIFIED BLENDED 3D PARALLAX HERO ==================== */}
         <ParallaxHeroStage
           lang={lang}
-          pillText={dict.hero_pill}
           title1={dict.hero_title_1}
           title2={dict.hero_title_2}
           ctaPrimary={dict.hero_cta_primary}
@@ -764,12 +775,6 @@ export function Storefront() {
             setBudgetFilter("all");
             document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
           }}
-          onSelectBulk={() => {
-            document.getElementById("wedding-bulk")?.scrollIntoView({ behavior: "smooth" });
-          }}
-          onSelectStore={() => {
-            document.getElementById("store-visit")?.scrollIntoView({ behavior: "smooth" });
-          }}
           onSelectUnder500={() => {
             setActiveCategory("all");
             setBudgetFilter("under500");
@@ -783,58 +788,30 @@ export function Storefront() {
           onSelectFamilyPacks={selectFamilyPacksMode}
         />
 
-        {/* ==================== 4. PURITY & MARWARI-VALUE TRUST STRIP ==================== */}
-        <section id="purity-promise" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              {
-                icon: ShieldCheck,
-                bg: "bg-maroon/8 text-maroon",
-                title: dict.trust_1_title,
-                desc: dict.trust_1_desc,
-              },
-              {
-                icon: IndianRupee,
-                bg: "bg-brass/10 text-brass",
-                title: dict.trust_2_title,
-                desc: dict.trust_2_desc,
-              },
-              {
-                icon: Package,
-                bg: "bg-cardamom/10 text-cardamom",
-                title: dict.trust_3_title,
-                desc: dict.trust_3_desc,
-              },
-              {
-                icon: Gift,
-                bg: "bg-maroon/8 text-maroon",
-                title: dict.trust_4_title,
-                desc: dict.trust_4_desc,
-              },
-            ].map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.35, delay: idx * 0.06 }}
-                  className="bg-white rounded-2xl border border-sandstone p-6 hover:border-brass/50 transition-colors shadow-sm"
-                >
-                  <div className={`w-11 h-11 rounded-xl ${item.bg} flex items-center justify-center mb-4`}>
-                    <Icon className="w-5 h-5" />
-                  </div>
+        {/* ==================== 4. EDITORIAL PROVENANCE LEDGER ==================== */}
+        <section id="purity-promise" className="border-b border-sandstone bg-ivory">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-sandstone">
+              {[
+                { label: "PACKAGING", title: dict.trust_1_title, desc: dict.trust_1_desc },
+                { label: "PRICING", title: dict.trust_2_title, desc: dict.trust_2_desc },
+                { label: "COLLECTION", title: dict.trust_3_title, desc: dict.trust_3_desc },
+                { label: "CORPORATE", title: dict.trust_4_title, desc: dict.trust_4_desc },
+              ].map((item) => (
+                <div key={item.label} className="py-7 sm:py-9 sm:px-6 first:sm:pl-0 last:sm:pr-0">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brass mb-2">
+                    {item.label}
+                  </p>
                   <h3 className="font-serif text-lg font-semibold text-espresso mb-1.5">{item.title}</h3>
-                  <p className="text-sm text-walnut leading-relaxed">{item.desc}</p>
-                </motion.div>
-              );
-            })}
+                  <p className="text-xs sm:text-sm text-walnut leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* ==================== 5. INTERACTIVE PRODUCT CATALOG ==================== */}
-        <section id="catalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+        <section id="catalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.18em] text-brass">{dict.cat_eyebrow}</span>
@@ -922,20 +899,25 @@ export function Storefront() {
                   <motion.article
                     key={product.id}
                     layout
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.25 }}
-                    className="bg-white rounded-2xl border border-sandstone overflow-hidden flex flex-col hover:shadow-cardHover hover:border-brass/45 transition-all duration-200 group"
+                    className="bg-white rounded-xl border border-sandstone overflow-hidden flex flex-col hover:border-champagne/80 hover:shadow-cardHover transition-all duration-300 group"
                   >
-                    <div className="relative aspect-[4/3] bg-ivory overflow-hidden border-b border-sandstone/70">
-                      <div className="w-full h-full group-hover:scale-[1.03] transition-transform duration-300">
-                        <ProductArtworkSvg artId={product.artwork} />
-                      </div>
-                      <span className="hidden sm:inline-block absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-sm border border-sandstone text-[10px] font-bold tracking-wider uppercase text-espresso shadow-sm">
-                        {product.tag}
-                      </span>
+                    <div className="relative aspect-[4/3] bg-[#1A0B0D] overflow-hidden border-b border-sandstone/70">
+                      <Image
+                        src={product.image}
+                        alt={primaryTitle}
+                        fill
+                        sizes="(max-width: 640px) 50vw, 25vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none"
+                      />
                       {variant.saveTag && (
-                        <span className="absolute top-2 right-2 sm:top-3 sm:right-3 px-2 py-0.5 rounded-md bg-cardamom text-white text-[9px] sm:text-[10px] font-bold tracking-wide shadow-sm">
+                        <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-cardamom text-white text-[9px] sm:text-[10px] font-bold tracking-wide uppercase shadow-sm">
                           {variant.saveTag}
                         </span>
                       )}
@@ -943,10 +925,13 @@ export function Storefront() {
 
                     <div className="p-3 sm:p-5 flex-1 flex flex-col">
                       <div className="mb-1.5 sm:mb-2">
+                        <p className="text-[9px] sm:text-[10px] font-bold tracking-[0.14em] uppercase text-brass mb-1 truncate">
+                          {product.tag}
+                        </p>
                         <h3 className="font-serif text-sm sm:text-lg font-bold text-espresso leading-snug line-clamp-2">
                           {primaryTitle}
                         </h3>
-                        <p className="text-[11px] sm:text-xs font-medium text-brass mt-0.5 truncate">
+                        <p className="text-[11px] sm:text-xs font-medium text-walnut mt-0.5 truncate">
                           {secondaryTitle}
                         </p>
                       </div>
@@ -954,7 +939,7 @@ export function Storefront() {
                       <p className="hidden sm:block text-xs text-walnut leading-relaxed mb-4 flex-1">{desc}</p>
 
                       <div
-                        className="flex items-center gap-1 sm:gap-1.5 mb-3 sm:mb-4 mt-auto sm:mt-0"
+                        className="grid grid-cols-3 gap-1 sm:gap-1.5 mb-3 sm:mb-4 mt-auto sm:mt-0"
                         role="group"
                         aria-label="Pack Weight Selector"
                       >
@@ -968,10 +953,10 @@ export function Storefront() {
                               onClick={() =>
                                 setSelectedVariants((prev) => ({ ...prev, [product.id]: idx }))
                               }
-                              className={`flex-1 min-h-[34px] py-1 px-1 rounded-lg border text-[10px] sm:text-[11px] tabular-nums transition-all cursor-pointer whitespace-nowrap ${
+                              className={`min-w-0 min-h-[34px] py-1 px-0.5 sm:px-1 rounded border text-[9.5px] sm:text-[11px] tabular-nums transition-all cursor-pointer truncate ${
                                 active
-                                  ? "bg-maroon text-ivory border-maroon font-semibold shadow-sm"
-                                  : "bg-ivory text-walnut border-sandstone hover:border-brass hover:text-espresso font-medium"
+                                  ? "bg-espresso text-ivory border-espresso font-semibold"
+                                  : "bg-ivory text-walnut border-sandstone hover:border-espresso hover:text-espresso font-medium"
                               }`}
                             >
                               {labelText}
@@ -995,7 +980,7 @@ export function Storefront() {
                           </p>
                         </div>
                         {savedAmount > 0 && (
-                          <span className="hidden sm:inline-block text-[11px] font-semibold text-cardamom bg-cardamom/10 px-2 py-0.5 rounded-md tabular-nums">
+                          <span className="hidden sm:inline-block text-[11px] font-semibold text-cardamom tabular-nums">
                             Save {formatINR(savedAmount)}
                           </span>
                         )}
@@ -1004,7 +989,7 @@ export function Storefront() {
                       <button
                         type="button"
                         onClick={() => addToCart(product.id, selectedIdx)}
-                        className="w-full min-h-[42px] py-2 px-3 sm:px-4 rounded-xl bg-maroon hover:bg-maroon-dark active:scale-[0.99] text-ivory text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-all cursor-pointer"
+                        className="w-full min-h-[42px] py-2 px-3 sm:px-4 rounded-md bg-maroon hover:bg-maroon-dark text-ivory text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-colors cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
                         <span>{dict.add_to_cart}</span>
@@ -1071,7 +1056,7 @@ export function Storefront() {
                     <p className="text-[11px] uppercase tracking-[0.22em] text-champagne/90 font-semibold">
                       With Warm Blessings · {bulkOccasion}
                     </p>
-                    <p className="font-serif text-xl sm:text-2xl font-bold text-champagne mt-1.5 tracking-wide break-words">
+                    <p className="font-serif text-xl sm:text-2xl font-bold gold-foil-text mt-1.5 tracking-wide break-words">
                       {bulkEmbossName.trim() || "With Best Compliments — GAIL India / Family"}
                     </p>
                     <p className="text-[10px] tracking-[0.2em] uppercase text-ivory/65 mt-2">
@@ -1237,54 +1222,43 @@ export function Storefront() {
           </div>
         </section>
 
-        {/* ==================== 7. CUSTOMER LOVE & SURYABAGH STORE VISIT ==================== */}
+        {/* ==================== 7. CLIENT LEDGER & SURYABAGH STORE VISIT ==================== */}
         <section id="store-visit" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-7 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-7 space-y-6">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-brass">
-                  4.8 ★ GOOGLE MAPS · 52+ REVIEWS
-                </span>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brass">
+                  4.8 ★ GOOGLE MAPS · 52+ VERIFIED REVIEWS
+                </p>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-espresso mt-1">
                   Trusted by Vizag Families &amp; Corporates
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="divide-y divide-sandstone border-y border-sandstone">
                 {CUSTOMER_REVIEWS.map((rev, i) => (
-                  <div
-                    key={i}
-                    className="bg-white rounded-2xl border border-sandstone p-5 flex flex-col justify-between shadow-sm"
-                  >
-                    <div>
-                      <div className="flex items-center gap-0.5 text-champagne mb-2.5">
-                        {Array.from({ length: 5 }).map((_, starIdx) => (
-                          <Star key={starIdx} className="w-3.5 h-3.5 fill-champagne text-champagne" />
-                        ))}
-                      </div>
-                      <p className="text-xs sm:text-[13px] text-walnut leading-relaxed">
-                        &ldquo;{rev.quote}&rdquo;
-                      </p>
-                    </div>
-                    <div className="mt-4 pt-3 border-t border-sandstone/70">
-                      <p className="text-xs font-bold text-espresso">{rev.author}</p>
-                      <p className="text-[11px] text-brass font-medium">{rev.tag}</p>
+                  <div key={i} className="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
+                    <p className="text-sm text-espresso leading-relaxed max-w-xl">
+                      &ldquo;{rev.quote}&rdquo;
+                    </p>
+                    <div className="sm:text-right shrink-0">
+                      <p className="text-xs font-bold text-maroon">{rev.author}</p>
+                      <p className="text-[11px] text-walnut">{rev.tag}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-white rounded-3xl border border-sandstone p-6 sm:p-7 shadow-heritage flex flex-col justify-between space-y-5">
+            <div className="lg:col-span-5 bg-white rounded-lg border border-sandstone p-6 sm:p-7 flex flex-col justify-between space-y-5">
               <div className="space-y-3">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cardamom/10 text-cardamom text-xs font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-cardamom" />
-                  <span>Newly Renovated · Modern Shelves &amp; Fresh Packaging</span>
-                </div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cardamom">
+                  NEWLY RENOVATED · MODERN SHELVES &amp; FRESH PACKING
+                </p>
                 <h3 className="font-serif text-2xl font-bold text-espresso">
                   Visit Our Suryabagh Store
                 </h3>
-                <div className="space-y-2.5 text-sm text-walnut">
+                <div className="space-y-2.5 text-sm text-walnut pt-1">
                   <p className="flex items-start gap-2.5">
                     <MapPin className="w-4 h-4 text-maroon shrink-0 mt-0.5" />
                     <span>
@@ -1313,7 +1287,7 @@ export function Storefront() {
                   href={STORE_INFO.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-maroon hover:bg-maroon-dark text-ivory text-xs sm:text-sm font-semibold transition-colors"
+                  className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-maroon hover:bg-maroon-dark text-ivory text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <MapPin className="w-4 h-4" />
                   <span>Directions on Maps</span>
@@ -1322,7 +1296,7 @@ export function Storefront() {
                   href={STORE_INFO.whatsappCatalogueUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-sandstone bg-ivory hover:border-maroon text-espresso text-xs sm:text-sm font-semibold transition-colors"
+                  className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-sandstone bg-ivory hover:border-maroon text-espresso text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 text-cardamom" />
                   <span>WhatsApp Catalogue</span>
@@ -1505,8 +1479,14 @@ export function Storefront() {
                         key={`${item.productId}-${item.variantIdx}`}
                         className="bg-white rounded-2xl border border-sandstone p-3.5 flex gap-3.5 items-center shadow-sm"
                       >
-                        <div className="w-16 h-16 rounded-xl overflow-hidden border border-sandstone/80 shrink-0 bg-ivory">
-                          <ProductArtworkSvg artId={product.artwork} />
+                        <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-sandstone/80 shrink-0 bg-ivory">
+                          <Image
+                            src={product.image}
+                            alt={product.nameEn}
+                            fill
+                            sizes="64px"
+                            className="object-cover"
+                          />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-start justify-between gap-2">
@@ -1934,43 +1914,49 @@ export function Storefront() {
         )}
       </AnimatePresence>
 
-      {/* ==================== STICKY MOBILE BOTTOM NAVIGATION BAR ==================== */}
+      {/* ==================== IPHONE-STYLE FLOATING GLASSMORPHIC BOTTOM DOCK ==================== */}
       <nav
-        aria-label="Mobile Quick Navigation"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-ivory/95 backdrop-blur-md border-t border-sandstone shadow-[0_-4px_20px_rgba(35,20,22,0.08)]"
+        aria-label="Mobile Quick Navigation Dock"
+        className="lg:hidden fixed bottom-3 inset-x-3 mx-auto max-w-md z-40 rounded-2xl bg-[#1A0B0D]/80 backdrop-blur-2xl border border-white/15 shadow-[0_12px_36px_rgba(0,0,0,0.4)]"
       >
-        <div className="grid grid-cols-4 h-14">
+        <div className="grid grid-cols-5 h-14">
           <a
             href="#"
-            className="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-espresso hover:text-maroon"
+            className="flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-semibold text-ivory/85 hover:text-champagne"
           >
-            <Home className="w-4.5 h-4.5" />
+            <Home className="w-4 h-4" />
             <span>HOME</span>
           </a>
           <a
             href="#catalog"
-            className="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-espresso hover:text-maroon"
+            className="flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-semibold text-ivory/85 hover:text-champagne"
           >
-            <Store className="w-4.5 h-4.5" />
+            <Store className="w-4 h-4" />
             <span>SHOP</span>
           </a>
           <a
-            href="#wedding-bulk"
-            className="relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-maroon"
+            href={`tel:+${STORE_INFO.phoneRaw}`}
+            className="flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-semibold text-champagne"
           >
-            <span className="absolute top-1.5 right-6 w-2 h-2 rounded-full bg-cardamom" />
-            <Sparkles className="w-4.5 h-4.5" />
-            <span>BULK / GIFTS</span>
+            <Phone className="w-4 h-4" />
+            <span>CALL</span>
+          </a>
+          <a
+            href="#wedding-bulk"
+            className="relative flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-semibold text-ivory/85 hover:text-champagne"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>BULK</span>
           </a>
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className="relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-espresso hover:text-maroon cursor-pointer"
+            className="relative flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-semibold text-ivory/85 hover:text-champagne cursor-pointer"
           >
             <div className="relative">
-              <ShoppingBag className="w-4.5 h-4.5" />
+              <ShoppingBag className="w-4 h-4" />
               {cartTotals.itemCount > 0 && (
-                <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-maroon text-ivory text-[9px] font-bold flex items-center justify-center tabular-nums">
+                <span className="absolute -top-1.5 -right-2 min-w-[15px] h-3.5 px-1 rounded-full bg-champagne text-espresso text-[9px] font-bold flex items-center justify-center tabular-nums">
                   {cartTotals.itemCount}
                 </span>
               )}
@@ -1981,7 +1967,7 @@ export function Storefront() {
       </nav>
 
       {/* ==================== TOAST NOTIFICATION CONTAINER ==================== */}
-      <div className="fixed bottom-18 lg:bottom-5 right-4 lg:right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none">
+      <div className="fixed bottom-20 lg:bottom-5 left-4 right-4 sm:right-auto sm:left-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none">
         <AnimatePresence>
           {toasts.map((t) => (
             <motion.div

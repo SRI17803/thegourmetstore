@@ -31,6 +31,7 @@ export interface Product {
   id: string;
   category: Exclude<CategoryKey, "all">;
   artwork: ArtworkId;
+  image: string;
   tag: string;
   nameEn: string;
   nameHi: string;
@@ -113,6 +114,7 @@ export const PRODUCTS: Product[] = [
     id: "brazil-nuts",
     category: "superfoods",
     artwork: "brazil",
+    image: "/products/brazil.jpg",
     tag: "BRAZIL · SELENIUM RICH",
     nameEn: "Premium Brazil Nuts",
     nameHi: "प्रीमियम ब्राज़ील नट्स",
@@ -132,6 +134,7 @@ export const PRODUCTS: Product[] = [
     id: "mamra-badam",
     category: "dry-fruits",
     artwork: "badam",
+    image: "/products/badam.jpg",
     tag: "KASHMIR · HIGH OIL",
     nameEn: "Kashmiri Mamra Badam",
     nameHi: "कश्मीरी मामरा बादाम",
@@ -149,6 +152,7 @@ export const PRODUCTS: Product[] = [
     id: "goan-kaju",
     category: "dry-fruits",
     artwork: "kaju",
+    image: "/products/kaju.jpg",
     tag: "GOA · W180 KING",
     nameEn: "Goan W180 King Kaju",
     nameHi: "गोवा W180 किंग काजू",
@@ -166,6 +170,7 @@ export const PRODUCTS: Product[] = [
     id: "dubai-kunafa",
     category: "treats",
     artwork: "kunafa",
+    image: "/products/kunafa.jpg",
     tag: "EXOTIC · DUBAI KUNAFA",
     nameEn: "Dubai Kunafa Pistachio Chocolate",
     nameHi: "दुबई कुनाफ़ा पिस्ता चॉकलेट",
@@ -175,15 +180,16 @@ export const PRODUCTS: Product[] = [
     descHi: "क्रिस्पी गोल्डन कुनाफ़ा और पिस्ता क्रीम से भरी खास इम्पोर्टेड चॉकलेट।",
     defaultVariantIdx: 0,
     variants: [
-      { label: "200g Bar", price: 690, mrp: 780, unitNote: "Signature Bar", saveTag: "Bestseller" },
+      { label: "1 Bar", price: 690, mrp: 780, unitNote: "200g Signature Bar", saveTag: "Bestseller" },
       { label: "2 Bars", price: 1320, mrp: 1560, unitNote: "₹660/bar", saveTag: "Save 15%" },
-      { label: "Gift Box (4)", price: 2490, mrp: 3120, unitNote: "₹623/bar", saveTag: "Save 20%", isFamilyPack: true },
+      { label: "4 Bars", price: 2490, mrp: 3120, unitNote: "₹623/bar · Gift Box", saveTag: "Save 20%", isFamilyPack: true },
     ],
   },
   {
     id: "almond-brittle",
     category: "treats",
     artwork: "brittle",
+    image: "/products/brittle.jpg",
     tag: "HOUSE SPECIAL · MUST TRY",
     nameEn: "Signature Almond Brittle",
     nameHi: "सिग्नेचर आलमंड ब्रिटल",
@@ -202,6 +208,7 @@ export const PRODUCTS: Product[] = [
     id: "iranian-pista",
     category: "dry-fruits",
     artwork: "pista",
+    image: "/products/pista.jpg",
     tag: "IRAN · GREEN KERNEL",
     nameEn: "Iranian Roasted Salted Pista",
     nameHi: "ईरानी रोस्टेड पिस्ता",
@@ -219,6 +226,7 @@ export const PRODUCTS: Product[] = [
     id: "afghani-anjeer",
     category: "superfoods",
     artwork: "anjeer",
+    image: "/products/anjeer.jpg",
     tag: "AFGHANISTAN · JUMBO",
     nameEn: "Afghani Jumbo Anjeer",
     nameHi: "अफगानी जंबो अंजीर",
@@ -236,6 +244,7 @@ export const PRODUCTS: Product[] = [
     id: "happiness-gift-box",
     category: "hampers",
     artwork: "hamper",
+    image: "/products/mix.jpg",
     tag: "CUSTOM · HAPPINESS BOX",
     nameEn: "Customized Happiness Gift Box",
     nameHi: "कस्टम हैप्पीनेस गिफ्ट बॉक्स",
@@ -247,8 +256,8 @@ export const PRODUCTS: Product[] = [
     defaultVariantIdx: 0,
     variants: [
       { label: "1 Box", price: 1450, mrp: 1650, unitNote: "1kg Gourmet Box", saveTag: "Save 12%" },
-      { label: "10 Boxes", price: 13050, mrp: 14500, unitNote: "₹1,305/box", saveTag: "10% Bulk" },
-      { label: "50+ Bulk", price: 61625, mrp: 72500, unitNote: "₹1,233/box", saveTag: "15% Bulk" },
+      { label: "10 Box", price: 13050, mrp: 14500, unitNote: "₹1,305/box", saveTag: "10% Bulk" },
+      { label: "50+ Box", price: 61625, mrp: 72500, unitNote: "₹1,233/box", saveTag: "15% Bulk" },
     ],
   },
 ];

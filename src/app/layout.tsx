@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import {
+  Cormorant_Garamond,
+  Manrope,
   Noto_Sans_Devanagari,
-  Playfair_Display,
-  Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   style: ["normal", "italic"],
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${jakarta.variable} ${devanagari.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${manrope.variable} ${devanagari.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-ivory text-espresso font-sans selection:bg-maroon selection:text-ivory overflow-x-hidden">
         {children}
